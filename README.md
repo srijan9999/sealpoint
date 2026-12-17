@@ -58,7 +58,7 @@ Extract the plugin ZIP outside the website being checked. Review the files befor
 
 **VS Code and compatible editors** — Open the command palette, run **Extensions: Install from VSIX**, and choose the extracted `.vsix` file. Open a trusted project, save your changes and run **Sealpoint: Scan Saved Workspace**. Read the results in **Problems**.
 
-**Terminal and coding assistants** — Use a patched Node.js 24 release, version 24.7 or later. Open a terminal in the extracted `Sealpoint` folder. Replace `/path/to/site` with the folder for the project you want to check. Run only the commands you need.
+**Terminal and coding assistants** — Use a patched Node.js 24 release, version 24.7 or later. For coding assistant connections, install the matching command-line tool first (`codex`, `claude` or `agy`). The standalone scanner and watch command need only Node.js. Open a terminal in the extracted `Sealpoint` folder. Replace `/path/to/site` with the folder for the project you want to check. Run only the commands you need.
 
 | Task | Command |
 | --- | --- |
