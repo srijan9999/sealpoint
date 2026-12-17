@@ -1,114 +1,73 @@
 # Sealpoint
 
-Sealpoint checks an existing website for possible exposed credentials and risky settings. It runs 22 text-pattern checks in your browser. You can try it without an account or API key.
+Check website files for exposed keys and risky settings before you publish. Sealpoint runs 22 text checks in your browser and explains each warning in plain language. It can also add a few browser protections to a separate copy of a static HTML page.
 
-[Fix the Vercel login error](#fix-the-vercel-login-error) · [Deploy](#deploy-on-vercel) · [Try it locally](#run-locally) · [Use the checker](#check-a-website) · [Install plugins](#install-the-plugins)
+**[Open Sealpoint](https://sealpoint-flax.vercel.app/)** · [Download editor plugins](https://sealpoint-flax.vercel.app/Sealpoint-Plugins.zip) · [Run offline](#run-offline)
 
-## Fix the Vercel login error
+## Try it in a minute
 
-> Failed to link srijan9999/sealpoint. You need to add a Login Connection to your GitHub account first.
+1. Open Sealpoint and select **Try an example**. You can try it without installing anything or selecting your own files.
+2. Look for **SP204**. The example has debug mode turned on, which can show visitors details intended for developers.
+3. Select **Save summary** to download the findings as text. Select **Clear results** to start again.
 
-Vercel needs a GitHub login connection on your personal Vercel account. A public repository and GitHub access for a coding assistant do not establish this connection.
+## Check your own website
 
-1. [Sign in to Vercel](https://vercel.com/login) using your usual method. If you already have a project, use the account that owns it.
-2. Open [**Account Settings → Authentication**](https://vercel.com/account/authentication). You can also select your profile picture, then **Settings → Authentication**.
-3. Under **Add New**, choose **GitHub**. On GitHub, verify the username before authorizing Vercel. For this original repository, the owner is **srijan9999**. If you are deploying a fork, use the account that owns your fork.
-4. Return to **Authentication** and verify that the expected GitHub account appears. Reload the Vercel import or project settings page and retry the connection.
+1. **Make a backup.** Export the project from your editor or hosting service. Extract any ZIP file first. Sealpoint reads saved files, so a web address alone will not work.
+2. **Choose what to check.** Select **Choose a folder** for a project or **Choose a file** for a single page, script or settings file. If your browser does not support folders, check individual files.
+3. **Read the result.** For a folder, select **Show local path** to locate the file. The line number tells you where to look in your editor. The rule ID identifies the type of warning.
+4. **Fix and repeat.** Review each warning in context. If a real private key was exposed, disable it with the provider, replace it and check recent activity. Deleting the text alone leaves the old key usable. Save your changes and check again.
 
-**If GitHub is already listed**, check the connected username and the Vercel account you are using. If the wrong account is selected, switch to the intended account. Avoid disconnecting your only way to sign in. If the identity is tied to another Vercel account you cannot access, use [Vercel Help](https://vercel.com/help).
-
-**If the repository is missing after sign-in**, check the separate repository permission. On Vercel's import screen, select the correct GitHub owner. Click **Adjust GitHub App Permissions** or **Configure GitHub App**. Alternatively, open [Installed GitHub Apps](https://github.com/settings/installations) and choose **Configure** beside **Vercel**. Under **Repository access**, add `sealpoint` to the selected repositories, preserve other existing selections, and save. Refresh the import screen.
-
-Never put a GitHub password, access token or Vercel credential into this repository, a chat or a website file.
-
-## Deploy on Vercel
-
-Use **one** of these paths. If you already created a Sealpoint project, connect that project to avoid creating a duplicate.
-
-### Existing project
-
-1. Open the [Vercel dashboard](https://vercel.com/dashboard) and select the correct team and project.
-2. Open **Settings → Git → Connected Git Repository**.
-3. Choose **Connect Git Repository**, select GitHub and connect `srijan9999/sealpoint`. If that repository is already connected, leave it in place.
-4. Check the settings below. Open **Deployments** and look for the latest commit from `main`. If it is missing, use **Create Deployment** from the deployments menu and select `main`.
-
-### New project
-
-1. [Import Sealpoint on Vercel](https://vercel.com/new/import?s=https%3A%2F%2Fgithub.com%2Fsrijan9999%2Fsealpoint). If the link opens the general [New Project](https://vercel.com/new) page, choose the GitHub owner, search for `sealpoint` and click **Import**.
-2. Select your Vercel team and enter a project name. If you are using your own fork, import that repository instead.
-3. Confirm the settings below and click **Deploy**.
-
-### Project settings
-
-| Setting | Value |
+| Result | What to do |
 | --- | --- |
-| Framework preset | Other |
-| Root directory | Repository root (`./`). Keep `vercel.json` at this level. |
-| Output directory | `public`, supplied by [vercel.json](vercel.json) |
-| Install and build commands | Leave overrides off. The site is already built. |
-| Environment variables | None required |
-| Production branch | `main` |
+| No warning patterns found | Continue with the **Safety guide**. The check covers only the text it could read. |
+| Review before publishing | Read the suggested fixes. Check with a developer if you are unsure whether a warning applies. |
+| Check incomplete | Review skipped items and the limits below. Try a smaller folder or individual files. |
+| File or folder not checked | Check the file format and size, then select the original text files again. |
 
-### Verify and share
+### Download a protected copy
 
-1. Wait for the production deployment to show **Ready**. Open the production domain listed in the project overview. The exact `.vercel.app` address is assigned by Vercel.
-2. Open the same address in a private browser window. If it asks for a Vercel login, check that you copied the production domain and review the project's **Deployment Protection** settings before sharing.
-3. Select **Try an example**. Look for warning **SP204** about debug mode. Select **Clear results**.
-4. Open **Plugins → Download plugins**. Confirm that `Sealpoint-Plugins.zip` downloads.
-5. Share the public production address. Keep dashboard, authorization and deployment claim links private.
+Choose a single trusted static HTML file such as `index.html`. If it qualifies, review **Changes in your copy** and select **Download protected copy**. Sealpoint can add a UTF-8 declaration, limit sharing of the referring page address, block legacy embedded objects and restrict changes to the page's base address.
 
-With Git connected and automatic deployments enabled, pushes to `main` normally create production deployments. Check the commit in **Deployments** after each update. If the page goes blank after editing HTML, see [Maintenance](#maintenance).
+The original stays unchanged. The copy keeps the original scripts, forms and content. Test it in a private copy of your site with the same filenames and assets. Check navigation, images, forms and embedded content before replacing anything. If the download is unavailable, review warnings or the explanation under **Manual changes needed** or **No automatic change**.
 
-## Run locally
+## Privacy and limits
 
-1. [Download the repository ZIP](https://github.com/srijan9999/sealpoint/archive/refs/heads/main.zip) and extract it. Or use `git clone https://github.com/srijan9999/sealpoint.git`.
-2. Open a terminal in the extracted folder containing `vercel.json`.
-3. With Python 3 installed, run the command below. On Windows, replace `python3` with `py` if needed.
+- Selected file contents are processed in the browser. The hosted page and plugin download make ordinary web requests. For sensitive projects, use a trusted offline copy.
+- Saved summaries omit filenames and matched text. A protected HTML download contains your page's content. Clearing the results does not delete downloads.
+- Use UTF-8 text up to 2 MB per file, 50,000 lines and 20,000 characters per line. A folder can contain up to 200 files and 10 MB of supported text. The check stops at 100 warnings.
+- Pattern checks can miss issues and flag harmless examples. They cannot establish whether a breach occurred, check a running server, verify access to private records or validate payment logic.
+- **Releases** contains practice cases. Use **Run simulation** to explore a changed build or **Verify file** to compare a file with a trusted SHA-256 fingerprint. A matching fingerprint only confirms that the bytes match the reference.
+
+## Run offline
+
+1. On this repository's main page, choose **Code → Download ZIP** and extract the archive.
+2. Open `public/index.html` in a current desktop browser. You can disconnect from the internet before selecting your files.
+3. For editor tools, use the included `public/Sealpoint-Plugins.zip` directly.
+
+If your browser restricts local HTML files, open a terminal in the extracted folder containing `public` and run the following command with Python 3 installed.
 
 ~~~sh
 python3 -m http.server 3000 --bind 127.0.0.1 --directory public
 ~~~
 
-4. Visit [http://127.0.0.1:3000](http://127.0.0.1:3000). Keep the terminal open while using the site. Press **Ctrl+C** to stop.
+On Windows, use `py` in place of `python3` if needed. Visit [the local page](http://127.0.0.1:3000/) in your browser. Press Ctrl+C in the terminal to stop the server.
 
-This local server serves only the public folder. It does not apply Vercel's response headers. For a quick offline check, you can also open `public/index.html` directly and use the plugin ZIP alongside it.
+## Optional editor tools
 
-## Check a website
+Extract the plugin ZIP outside the website being checked. Review the files before installing. The archive includes a VS Code extension and a `Sealpoint` folder. See `Sealpoint/editor/README.md` inside the ZIP for setup, permissions and removal instructions.
 
-1. Back up your website and extract any ZIP first. Use files you have permission to review. Avoid real customer records and financial statements.
-2. Select **Choose a folder** to check multiple files, or **Choose a file** for a single page or script. Selected files are read locally. Your hosting provider can still see ordinary requests for the site and plugin ZIP.
-3. Read the warnings and review skipped files. **Save summary** omits filenames and matching text. If a private key was exposed, revoke and replace it through the provider and review activity logs.
-4. For a trusted static HTML page, select the file individually. If a copy is available, review the changes and select **Download protected copy**. It preserves the original scripts. Test links, forms, layout and sign-in on a private staging site before replacing anything.
-5. Open **Safety guide** for further checks. Its optional `_headers` download is for supported static hosts such as Netlify and Cloudflare Pages. This Vercel deployment uses `vercel.json`.
+**VS Code and compatible editors** — Open the command palette, run **Extensions: Install from VSIX**, and choose the extracted `.vsix` file. Open a trusted project, save your changes and run **Sealpoint: Scan Saved Workspace**. Read the results in **Problems**.
 
-**Limits.** The browser accepts up to 200 files, 10 MB of supported text in total and 2 MB per file. It stops at 100 warnings. A clean result cannot certify a site or determine whether a breach occurred. Review server permissions, dependencies, authentication, payment logic and hosting separately. The **Releases** examples are simulations.
+**Terminal and coding assistants** — Use a patched Node.js 24 release, version 24.7 or later. Open a terminal in the extracted `Sealpoint` folder. Replace `/path/to/site` with the folder for the project you want to check. Run only the commands you need.
 
-## Install the plugins
-
-[Download the plugin ZIP](https://raw.githubusercontent.com/srijan9999/sealpoint/main/public/Sealpoint-Plugins.zip) and extract it outside the website being checked. Review the files before installing. The archive includes a VSIX and a `Sealpoint` folder with detailed instructions in `editor/README.md`.
-
-**VS Code and compatible editors** — Open the command palette, run **Extensions: Install from VSIX**, choose `Sealpoint-Guard-0.4.0.vsix` and open a trusted project. Save all files and run **Sealpoint: Scan Saved Workspace**.
-
-**Terminal and coding assistants** — Use a supported, patched Node.js 24 release (24.7 or later). Open a terminal in the extracted `Sealpoint` folder. Replace `/path/to/site` with the actual path of a specific project. Run only the commands for the tools you use.
-
-| Goal | Command |
+| Task | Command |
 | --- | --- |
 | Check saved files once | `node editor/scan.cjs "/path/to/site"` |
-| Repeat local checks until Ctrl+C | `node watch.mjs "/path/to/site"` |
+| Repeat checks until Ctrl+C | `node watch.mjs "/path/to/site"` |
 | Install the Codex skill | `node integrate.mjs codex-plugin` |
-| Connect Codex to the site | `node integrate.mjs codex "/path/to/site"` |
+| Connect Codex | `node integrate.mjs codex "/path/to/site"` |
 | Connect Claude Code | `node integrate.mjs claude "/path/to/site"` |
-| Connect Antigravity with the agy CLI | `node integrate.mjs antigravity "/path/to/site"` |
+| Connect Antigravity using the agy CLI | `node integrate.mjs antigravity "/path/to/site"` |
 | Print settings for a graphical MCP client | `node integrate.mjs config "/path/to/site"` |
 
-Restart your client and confirm that `sealpoint_scan` and `sealpoint_plan` appear. Verify the configured folder before running either tool. A coding assistant may transmit file paths and findings to its model provider. A Codex profile connection can remain available across projects.
-
-## Maintenance
-
-This repository contains the published website, its plugin download and Vercel configuration. The full development toolkit is distributed separately.
-
-- [public/index.html](public/index.html) contains the interface and checker.
-- [public/Sealpoint-Plugins.zip](public/Sealpoint-Plugins.zip) is served as a download. If you replace it, update the SHA-256 fingerprint shown in the Plugins section.
-- [vercel.json](vercel.json) selects the public folder and sets response headers. Changes to inline scripts or styles require matching SHA-256 hashes in **both** the HTML content security policy and the response policy in `vercel.json`. Test the updated deployment before sharing it.
-
-Official references include [Vercel login methods and connections](https://vercel.com/docs/accounts#login-methods-and-connections) and [Vercel for GitHub](https://vercel.com/docs/git/vercel-for-github).
+After connecting an assistant, restart it and check for `sealpoint_scan` and `sealpoint_plan`. Confirm the project path before using either tool. Some connections persist across projects. Assistants may send file paths and findings to their model provider.
