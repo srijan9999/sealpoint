@@ -1,6 +1,6 @@
 # Sealpoint
 
-Check website files for exposed keys and risky settings before you publish. Sealpoint runs 22 text checks in your browser and explains each warning in plain language. It can also add a few browser protections to a separate copy of a static HTML page.
+Check website files for exposed keys and risky settings before you publish. Sealpoint runs 30 text checks in your browser and explains each warning in plain language. It can also add a few browser protections to a separate copy of a static HTML page.
 
 **[Open Sealpoint](https://sealpoint-flax.vercel.app/)** · [Download editor plugins](https://sealpoint-flax.vercel.app/Sealpoint-Plugins.zip) · [Run offline](#run-offline)
 
@@ -29,6 +29,12 @@ Check website files for exposed keys and risky settings before you publish. Seal
 Choose a single trusted static HTML file such as `index.html`. If it qualifies, review **Changes in your copy** and select **Download protected copy**. Sealpoint can add a UTF-8 declaration, limit sharing of the referring page address, block legacy embedded objects and restrict changes to the page's base address.
 
 The original stays unchanged. The copy keeps the original scripts, forms and content. Test it in a private copy of your site with the same filenames and assets. Check navigation, images, forms and embedded content before replacing anything. If the download is unavailable, review warnings or the explanation under **Manual changes needed** or **No automatic change**.
+
+## What the checks cover
+
+- **16 credential patterns** look for signs of exposed secrets such as private keys, payment keys, access tokens, private webhook URLs and signing secrets. If you find a real secret, revoke or rotate it with its provider, update your deployment and review access logs. Removing it from the latest file alone leaves earlier copies exposed.
+- **14 configuration patterns** flag settings such as debug mode, disabled certificate checks and permissive access rules. Confirm each warning in context before making changes.
+- Results show the rule and line number. Keep real secrets out of screenshots, issue reports and chat messages. Use the **Safety guide** to review domain access, account recovery and server settings separately.
 
 ## Privacy and limits
 
@@ -69,5 +75,7 @@ Extract the plugin ZIP outside the website being checked. Review the files befor
 | Connect Claude Code | `node integrate.mjs claude "/path/to/site"` |
 | Connect Antigravity using the agy CLI | `node integrate.mjs antigravity "/path/to/site"` |
 | Print settings for a graphical MCP client | `node integrate.mjs config "/path/to/site"` |
+
+The terminal, watch command and assistant tools identify files by number by default. To see the paths privately, run `node editor/scan.cjs "/path/to/site" --show-paths` locally before changing any files. Numbers can change when a folder changes. Keep that output private. VS Code shows the location in your editor.
 
 After connecting an assistant, restart it and check for `sealpoint_scan` and `sealpoint_plan`. Confirm the project path before using either tool. Some connections persist across projects. Assistants may send file paths and findings to their model provider.

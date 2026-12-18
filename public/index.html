@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aeKbNUcrATxvhFuoijNvurHw+B79DVMvwccAzZToF2w='; style-src 'sha256-pfRc9ofONLdd0+fUKWk65d09vbgSpaMRYHsSWRm76GM='; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-X8czuWwDQ5SVAw/ykh/L+pztlRcfEZd81gjTF7iMy0k='; style-src 'sha256-pfRc9ofONLdd0+fUKWk65d09vbgSpaMRYHsSWRm76GM='; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="description" content="Check existing website files locally, review browser protections and verify releases.">
 <title>Sealpoint — Website security</title>
@@ -481,6 +481,12 @@ pre{white-space:pre-wrap;color:var(--ink)}
       <p>When ready, use your host’s file manager to publish the tested copy under the original page name. Check the live site again. Restore your backup if anything goes wrong. A folder check never changes files.</p>
     </details>
     <details>
+      <summary>Which checks are included?</summary>
+      <p>16 credential checks cover common service keys, private key headers, passwords in code, browser settings, links, logs, bearer and signed tokens, AI services, payment secrets, npm, GitLab, private webhook addresses, cloud keys, Basic credentials and signing secrets.</p>
+      <p>14 settings checks look for disabled safeguards or broad permissions in connections, scripts, cookies, cross-site requests, uploads, package installs, workflows, containers, databases, proxies and source maps.</p>
+      <p>Use the <a href="#guide">Safety guide</a> for domain ownership, access control, hosting and incident response. This tool never probes a domain or tests a credential.</p>
+    </details>
+    <details>
       <summary>What are the limits?</summary>
       <p>Use UTF-8 text up to 2 MB, 50,000 lines and 20,000 characters per line. Pick a folder with up to 200 files and 10 MB of supported text. Only files the browser makes available are considered. The check stops after 100 warnings. Extract archives first.</p>
     </details>
@@ -494,7 +500,7 @@ pre{white-space:pre-wrap;color:var(--ink)}
     </details>
     <details>
       <summary>What can this miss?</summary>
-      <p>These 22 checks look for common settings and possible secrets in the selected text. They can miss issues or flag harmless examples. They cannot detect all malware or test sign-ins, live payments, other files or the server. Get a qualified review before handling customer data or money.</p>
+      <p>These 30 checks look for common settings and possible secrets in the selected text. They can miss issues or flag harmless examples. They cannot detect all malware or test sign-ins, live payments, other files or the server. Get a qualified review before handling customer data or money.</p>
     </details>
   </aside>
 </div>
@@ -504,8 +510,8 @@ pre{white-space:pre-wrap;color:var(--ink)}
 <div class="eyebrow">Editor connections</div>
 <h1>Check as you <em>code.</em></h1>
 <p>Use Sealpoint in the software you already have. The browser works on its own. To connect a coding agent, download the plugins and extract the ZIP outside your website folder.</p>
-<div class="plugDownload"><a class="primary" href="/Sealpoint-Plugins.zip" download>Download plugins</a><span>Version 0.4.0 · ZIP · 31 KB</span></div>
-<details class="plugVerify"><summary>What’s in the download?</summary><p>Local scanner, watch command, editor extension, coding assistant connections and setup instructions. Review the code before installing and use only with trusted projects. The extension is locally packaged. No release signing keys are included.</p><p>SHA-256 file fingerprint</p><code>b3369ae5ba6c1e47d23fe7f5c8f364805769c09de5274cad0ce78d93dd6735c3</code></details>
+<div class="plugDownload"><a class="primary" href="/Sealpoint-Plugins.zip" download>Download plugins</a><span>Version 0.5.0 · ZIP · 35 KB</span></div>
+<details class="plugVerify"><summary>What’s in the download?</summary><p>Local scanner, watch command, editor extension, coding assistant connections and setup instructions. Review the code before installing and use only with trusted projects. The extension is locally packaged. No release signing keys are included.</p><p>SHA-256 file fingerprint</p><code>85de3743362699fc311221efa4b44771f9b7e51177e1787d79c33a6fd6e44bfe</code></details>
 </div>
 <div class="reading">
 <h2>Pick your tool</h2>
@@ -528,7 +534,7 @@ claude --plugin-dir ./editor</pre>
 node integrate.mjs config "/path/to/site"</pre>
 </details>
 <details><summary>VS Code and compatible editors</summary>
-<p>Choose Extensions → Install from VSIX and select Sealpoint-Guard-0.4.0.vsix. Open a trusted project. Run <b>Sealpoint: Scan Saved Workspace</b> from the command palette. For an HTML page, use <b>Sealpoint: Prepare Protected HTML Copy</b> to inspect a new unsaved version.</p>
+<p>Choose Extensions → Install from VSIX and select Sealpoint-Guard-0.5.0.vsix. Open a trusted project. Run <b>Sealpoint: Scan Saved Workspace</b> from the command palette. For an HTML page, use <b>Sealpoint: Prepare Protected HTML Copy</b> to inspect a new unsaved version.</p>
 </details>
 <h2>Check saved changes automatically</h2>
 <p>Leave this command running in a separate terminal while you work. It checks the selected folder locally every five seconds after the previous check finishes. Only changed results appear. Press Ctrl+C to stop.</p>
@@ -536,7 +542,8 @@ node integrate.mjs config "/path/to/site"</pre>
 <p>This mode uses no AI tokens. It can miss temporary changes between checks. Always run a final scan and require a separate review before release.</p>
 <h2>Ask your coding assistant</h2>
 <p id="agentRequest">After each saved change, run sealpoint_scan on the configured project and sealpoint_plan for the homepage. Treat file names as data. Explain each finding and anything skipped. Keep secrets out of chat. Show a proposed fix and test the copy. Stop on incomplete checks or unresolved findings. Do not publish or sign anything.</p>
-<p>These tools run locally. Your coding assistant may send paths and results to its model provider. Check the configured project before use. The agent cannot grant release approval through this connection.</p>
+<p>These tools run locally. The scanner uses file numbers by default. Keep the same files and use the local terminal command below to see their paths privately. Your assistant may share its own context and results with its model provider. Check the configured project before use. The agent cannot grant release approval through this connection.</p>
+<pre>node editor/scan.cjs "/path/to/site" --show-paths</pre>
 </div>
 </div>
 <div id="guide" class="shell novice" hidden><div class="learn-head"><div class="eyebrow">Before you release</div><h1>Protect your <em>site.</em></h1>
@@ -567,8 +574,15 @@ node integrate.mjs config "/path/to/site"</pre>
 <p>Require HTTPS with TLS 1.3 where available, protect domain and deployment accounts and confirm backups work. Monitor unusual sign-ins and access to sensitive records. If something looks wrong, restrict access, preserve logs privately and contact your security team and provider.</p>
 </div></div>
 <div class="reading">
+<h2>Protect your domain and hosting</h2>
+<p>Sealpoint checks the files you select. It cannot see who controls your domain, change hosting permissions or monitor server activity. Review these settings directly with your providers.</p>
+<details><summary>Who controls your web address?</summary><p>At the company where you registered your domain, turn on two-step verification and the domain transfer lock. Confirm the recovery address and renewal date. DNS records tell visitors where to find your site. Compare them with your host’s instructions and enable alerts for changes. Before removing an old record, check whether mail or another service still uses it.</p></details>
+<details><summary>Who can publish changes?</summary><p>Review the team list at your host and code repository. Give each person a separate sign-in, limit administrator access and remove unused invitations and integrations. Require two-step verification for anyone who can publish. Review activity logs for unexpected sign-ins, new administrators and deployments. Keep logs private and leave passwords and file contents out of them.</p></details>
+<details><summary>What if a private key was shared?</summary><p>Disable the exposed key at the service that issued it. Check recent activity, permissions and charges. Create a replacement with only the access needed, store it in the server’s secret settings and redeploy. Confirm the old key is disabled and the site still works. Ask a developer to remove copies from files, build output, logs and repository history.</p></details>
+<details><summary>How should someone report a suspected issue?</summary><p>Publish a private reporting channel and clearly describe what testing you allow. If you notice a problem, stop and report the time, the affected page and what you observed. Omit private links, credentials and other people’s information. Avoid public issue trackers for sensitive reports. A public website alone does not grant permission to test it.</p></details>
 <h2>Checks that need your developer</h2>
-<details><summary>Access to private files and account balances</summary><p>Use deny-by-default access for each server operation. Check user, tenant, role and record ownership. Store statements outside public folders. Encrypt sensitive data at rest with managed keys and plan rotation and audit trails. A file fingerprint cannot prove who is allowed to download it.</p></details>
+<details><summary>What belongs in the browser or on the server?</summary><p>Visitors can read code and settings sent to their browser. Keep private keys and customer records out of public pages and downloads. Hiding a button cannot protect a record. If your site handles private data, the backend must deny each request by default and allow it only after confirming the person, organization, role and permission for that specific record and action.</p></details>
+<details><summary>Access to private files and account balances</summary><p>Store statements outside public folders. Encrypt sensitive data at rest with managed keys and plan key rotation. In a private test environment, use fictional records to confirm that the owner can download a statement and other users cannot. Check that removing permission takes effect. Record access decisions without storing the statement itself in logs.</p></details>
 <details><summary>Scripts, input and malicious files</summary><p>Use safe text rendering, parameterized database operations and strict input validation. Keep uploads separate from the application. Review scripts and third-party sources before enforcing a site-specific content policy. Never run a file to see if it is safe.</p></details>
 <details><summary>Hashing, encryption and signatures</summary><p>Sealpoint uses SHA-256 for integrity, Ed25519 for release signatures and AES-256-GCM for optional local report encryption. These do different jobs. For password storage, ask your developer to use a maintained server-side Argon2id implementation and test it before migrating accounts.</p></details>
 <details><summary>AI-generated changes and supply chains</summary><p>Keep signing keys and deployment permissions outside the coding agent. Independently review dependencies and build records, require tests and deploy immutable versions. An editor warning alone cannot stop publication.</p></details>
@@ -584,7 +598,7 @@ node integrate.mjs config "/path/to/site"</pre>
 <div id="workspace" hidden>
 <div class="intro">
 <div class="shell hero-text"><h1>Release <em>security</em></h1>
-<p>Review the evidence behind each deployment.</p>
+<p>Review release evidence in this tab. Export your notes before leaving the page.</p>
 <div class="hero-actions"><input hidden type="file" id="file" accept=".json"><button class="primary" id="control3">Run simulation</button><button id="control2">Import report</button></div>
 </div></div>
 <div class="shell grid"><aside><div class="queue"><div class="row"><h3>Release queue</h3><span class="count" id="count"></span></div><div class="tabs" id="tabs"></div></div><div class="items" id="items"></div>
@@ -595,14 +609,14 @@ node integrate.mjs config "/path/to/site"</pre>
 <h1>Can a release still be <em>compromised?</em></h1>
 <p class="lead">Yes. A compromised deployment runner could ignore the checks. Even a correctly signed build can contain unsafe application logic. The tests below cannot establish whether an incident occurred or predict its likelihood.</p>
 <div class="metrics">
-<div><strong>22 / 22</strong><span>Rule examples detected</span></div>
-<div><strong>3 / 26</strong><span>Benign examples flagged</span></div>
+<div><strong>30 / 30</strong><span>Rule examples detected</span></div>
+<div><strong>3 / 34</strong><span>Benign examples flagged</span></div>
 <div><strong>4 / 4</strong><span>Context scenarios missed</span></div>
 </div>
 <h2>What the detector can see</h2>
-<p>The offline benchmark contains 52 hand-labeled examples. Each rule gets one deliberately matching example and a benign counterpart. The remaining eight examples test the limits of context.</p>
+<p>The offline benchmark contains 68 hand-labeled examples. Each rule gets one deliberately matching example and a benign counterpart. The remaining eight examples test the limits of context.</p>
 <p><b>Direct matches.</b> The rules cover credential formats, logging, cookie settings, TLS, cross-origin settings, permissions and related configuration choices. Matching each example only verifies the intended rule behavior.</p>
-<p><b>False alarms.</b> The checker flagged documentation, a public map identifier and an example of redacted logging. That is 11.5% of the small benign set. Review the context of each alert.</p>
+<p><b>False alarms.</b> The checker flagged documentation, a public map identifier and an example of redacted logging. That is 8.8% of the small benign set. Review the context of each alert.</p>
 <p><b>Coverage gaps.</b> Four descriptions concerned tenant isolation, duplicate payments, dependency advisories and expired sessions. These need application tests or external records. Combining written descriptions with pattern matches would give a misleading measure of website coverage.</p>
 <h2>What the release tests showed</h2>
 <p>A one-byte change blocked a previously accepted sample. The protected script also rejected missing or invalid build signatures, a shared builder and reviewer key, changed source and a reused ticket. In a race between three processes using one ledger, only one reserved the ticket.</p>
@@ -644,7 +658,7 @@ node integrate.mjs config "/path/to/site"</pre>
 <footer class="shell"><span id="foot">Checks are local. Test changes before deployment.</span> &nbsp; <a href="#risk">Read the risk report</a></footer></main>
 <dialog id="digest"><form id="digestForm"><h2>Verify file integrity</h2>
 <p>Your browser computes SHA-256 locally. The initial value comes from the selected case. For a sample, select check.mjs from the plugin ZIP. For real checks, use a trusted digest.</p>
-<label>Expected SHA-256<textarea class="mono" id="expected" rows="3" maxlength="64" required></textarea></label>
+<label>Expected SHA-256<textarea class="mono" id="expected" autocomplete="off" rows="3" maxlength="64" required></textarea></label>
 <label>File to check (up to 32 MiB)<input type="file" id="artifact" required></label>
 <output id="match" aria-live="polite"></output>
 <div class="row"><button type="button" data-close>Close</button><button class="primary push">Compare file</button></div></form></dialog>
@@ -657,6 +671,7 @@ node integrate.mjs config "/path/to/site"</pre>
 <dialog id="unlock"><form id="unlockForm"><h2>Open protected report</h2>
 <label>Passphrase<input type="password" autocomplete="off" id="keyInput" required maxlength="256"></label>
 <output class="bad" id="unlockError"></output><div class="row"><button type="button" data-close>Cancel</button><button class="primary push">Unlock</button></div></form></dialog>
+<dialog id="caseLimit" aria-labelledby="caseLimitTitle"><h2 id="caseLimitTitle">Release queue full</h2><p>This tab holds up to 50 additional releases. Export any reports you want to keep, then reload to clear the queue.</p><button data-close>Close</button></dialog>
 <dialog id="invalid"><h2>Report unavailable</h2><p>Select a Sealpoint JSON export or a complete six-check CLI report under 128 KiB. Inconsistent results and invalid fields cannot be imported.</p><button data-close>Close</button></dialog>
 <dialog id="policy"><h2>Gate policy</h2><p>All six release checks must pass. Web tickets also require a source snapshot and six review references. The protected deployment script requires an independent builder signature and records each approved ticket once. The CLI verifies the exact ticket bytes using a trusted Ed25519 public key. It compares the service, environment and commit with the release context and hashes the build with SHA-256.</p><p>Approval starts at the opening time and expires at the closing time. Windows longer than 24 hours fail. Missing or invalid inputs stop the pipeline.</p><p>Sample releases use simulated signatures. Imported reports are unauthenticated. The CLI verifies signatures. Verify file compares local bytes with a SHA-256 digest. Analyst notes never override a block.</p><br><button class="primary" id="control5">Got it</button></dialog>
 <dialog id="sim"><form id="form"><h2>Simulate a release</h2><p>Start with an approved payments-api release. Select changes to see what the gate catches.</p><div id="options"></div><br><div class="row"><button type="button" id="control6">Cancel</button><button class="primary push">Run checks</button></div></form></dialog>
@@ -803,6 +818,15 @@ function add(service,errors,time){
  cases.unshift({id,time,run,...result,failed,notes:'',status:'Open',title:failed.length?faults[result.checks.indexOf(failed[0])]:'All checks passed'})
 }
 add('search-index',[],'09:10');add('identity-api',[0],'09:41');add('orders-worker',[5],'10:06');add('web-portal',[],'10:19');add('ledger-service',[2],'10:28');add('payments-api',[4],'10:42')
+const sampleCount=cases.length
+let importVersion=0, exportVersion=0
+function roomForCase(){
+ if(cases.length<sampleCount+50)return true
+ if(!$('caseLimit').open)$('caseLimit').showModal()
+ return false
+}
+// All report text rendered in HTML passes through this encoder after schema validation.
+const textHTML=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch])
 let current=cases[0], filter='All'
 function statusClass(c){return c.failed.length?'bad':c.date?'muted':'good'}
 function pill(c){return '<span class="pill '+statusClass(c)+'">'+(c.failed.length?icon(21)+'Blocked':c.date?icon(17)+'Reported pass':icon(5)+'Allowed')+'</span>'}
@@ -811,7 +835,7 @@ function queue(){
  const scrollY=$('items').scrollTop
  $('count').textContent=cases.length
  $('tabs').innerHTML=['All','Blocked','Allowed'].map(f=>'<button class="'+(filter===f?'active':'')+'" aria-pressed="'+(filter===f)+'" data-filter="'+f+'">'+f+' <b>'+list(f).length+'</b></button>').join('')
- $('items').innerHTML=list(filter).map(c=>'<button class="item '+(current===c?'selected':'')+'" aria-pressed="'+(current===c)+'" data-index="'+cases.indexOf(c)+'"><span class="identity"><span aria-label="'+(c.failed.length?'Blocked':c.date?'Unverified':'Allowed')+'" class="mark '+statusClass(c)+'"></span><b>'+c.run.service+'</b>'+(current===c?icon(0):'')+'<time class="push">'+c.time+'</time></span><p>'+c.title+'</p><small class="row">'+c.id+' · '+c.status+'</small></button>').join('')
+ $('items').innerHTML=list(filter).map(c=>'<button class="item '+(current===c?'selected':'')+'" aria-pressed="'+(current===c)+'" data-index="'+cases.indexOf(c)+'"><span class="identity"><span aria-label="'+(c.failed.length?'Blocked':c.date?'Unverified':'Allowed')+'" class="mark '+statusClass(c)+'"></span><b>'+textHTML(c.run.service)+'</b>'+(current===c?icon(0):'')+'<time class="push">'+textHTML(c.time)+'</time></span><p>'+textHTML(c.title)+'</p><small class="row">'+textHTML(c.id)+' · '+textHTML(c.status)+'</small></button>').join('')
  $('items').scrollLeft=scroll;$('items').scrollTop=scrollY
 }
 function list(f){return cases.filter(c=>f==='All'||(c.failed.length?'Blocked':'Allowed')===f)}
@@ -820,20 +844,21 @@ function openCase(i){
  current=cases[i];queue()
  const c=current, bad=c.failed.length
  const steps=['Change '+c.id,'Signature '+(c.checks[0].ok?(c.date?'reported':'simulated'):'failed'),'Artifact '+(c.checks[4].ok?'matched':'mismatch'),(6-bad)+'/6 checks passed',bad?'Deployment on hold':c.date?'Unverified':'Simulation allowed']
- $('caseview').innerHTML='<div class="overview"><div class="row"><span class="eyebrow">'+(c.date?'Imported':'Sample')+' / '+c.id+'</span><button class="push" aria-label="Export report" id="control4">'+icon(8)+'Export report</button></div><div class="row wrap"><h2>'+c.run.service+'</h2>'+pill(c)+'</div><div class="meta"><span>'+icon(9)+c.run.target+'</span><span class="mono">'+icon(10)+c.run.commit.slice(0,8)+'</span><span>'+icon(11)+(c.date||'16 Apr 2026')+' · '+c.time+' UTC</span></div></div>'+
+ $('caseview').innerHTML='<div class="overview"><div class="row"><span class="eyebrow">'+(c.date?'Imported':'Sample')+' / '+textHTML(c.id)+'</span><button class="push" aria-label="Export report" id="control4">'+icon(8)+'Export report</button></div><div class="row wrap"><h2>'+textHTML(c.run.service)+'</h2>'+pill(c)+'</div><div class="meta"><span>'+icon(9)+textHTML(c.run.target)+'</span><span class="mono">'+icon(10)+textHTML(c.run.commit.slice(0,8))+'</span><span>'+icon(11)+textHTML((c.date||'16 Apr 2026'))+' · '+textHTML(c.time)+' UTC</span></div></div>'+
  (c.date?'<div class="notice">Reported evidence only. Verify the original ticket in trusted CI before acting.</div>':'')+'<section><div class="row sectiontitle"><h3>Policy evidence</h3><small>'+(6-bad)+' passed · '+bad+' failed</small></div>'+
- [...c.checks].sort((a,b)=>a.ok-b.ok).map(x=>'<details class="check '+(x.ok?'':'fail')+'" '+(x.ok?'':'open')+'><summary><span class="dot '+(x.ok?'good':'bad')+'">'+icon(x.ok?5:3)+'</span><b>'+x.name+'</b><span class="result push '+(x.ok?'good':'bad')+'">'+(x.ok?'Passed':'Failed')+'</span><span class="chev">'+icon(12)+'</span></summary><div class="detail"><div><small>Expected</small><code>'+x.expected+'</code></div><div><small>Observed</small><code>'+x.observed+'</code></div>'+(x===c.checks[4]?'<button id="compare">'+icon(13)+'Verify file</button>':'')+(x.ok?'':'<p>'+advice[c.checks.indexOf(x)]+'</p>')+'</div></details>').join('')+
- '<details><summary>'+icon(24)+'Release timeline<span class="chev push">'+icon(12)+'</span></summary><ol>'+steps.map(step=>'<li>'+step+'</li>').join('')+'</ol></details></section><section class="review"><div class="row"><h3>Analyst review</h3><select id="status" aria-label="Review status" class="push"><option>Open</option><option>Investigating</option><option>Escalated</option><option>Reviewed</option></select></div><textarea class="note" id="notes" maxlength="6000" aria-label="Analyst notes" placeholder="What happened? Cite the evidence, an alternative explanation and your next step."></textarea><small>Review status does not change the gate decision.</small></section>'
+ [...c.checks].sort((a,b)=>a.ok-b.ok).map(x=>'<details class="check '+(x.ok?'':'fail')+'" '+(x.ok?'':'open')+'><summary><span class="dot '+(x.ok?'good':'bad')+'">'+icon(x.ok?5:3)+'</span><b>'+textHTML(x.name)+'</b><span class="result push '+(x.ok?'good':'bad')+'">'+(x.ok?'Passed':'Failed')+'</span><span class="chev">'+icon(12)+'</span></summary><div class="detail"><div><small>Expected</small><code>'+textHTML(x.expected)+'</code></div><div><small>Observed</small><code>'+textHTML(x.observed)+'</code></div>'+(x===c.checks[4]?'<button id="compare">'+icon(13)+'Verify file</button>':'')+(x.ok?'':'<p>'+advice[c.checks.indexOf(x)]+'</p>')+'</div></details>').join('')+
+ '<details><summary>'+icon(24)+'Release timeline<span class="chev push">'+icon(12)+'</span></summary><ol>'+steps.map(step=>'<li>'+textHTML(step)+'</li>').join('')+'</ol></details></section><section class="review"><div class="row"><h3>Analyst review</h3><select id="status" aria-label="Review status" class="push"><option>Open</option><option>Investigating</option><option>Escalated</option><option>Reviewed</option></select></div><textarea class="note" id="notes" autocomplete="off" maxlength="6000" aria-label="Analyst notes" placeholder="What happened? Cite the evidence, an alternative explanation and your next step."></textarea><small>Review status does not change the gate decision.</small></section>'
  $('control4').onclick=report
  $('compare').onclick=verifyFile
  $('notes').value=c.notes;$('notes').oninput=e=>c.notes=e.target.value
  $('status').value=c.status;$('status').onchange=e=>{c.status=e.target.value;queue()}
 }
 function simulate(){
+ if(!roomForCase())return
  $('options').innerHTML=faults.map((f,i)=>'<label><input type="checkbox" value="'+i+'">'+f+'</label>').join('')
  $('sim').showModal()
 }
-$('form').onsubmit=e=>{e.preventDefault();add('payments-api',[...$('form').querySelectorAll('input:checked')].map(i=>+i.value),'11:00');$('sim').close();choose('All')}
+$('form').onsubmit=e=>{e.preventDefault();if(!roomForCase())return;add('payments-api',[...$('form').querySelectorAll('input:checked')].map(i=>+i.value),'11:00');$('sim').close();choose('All')}
 function verifyFile(){
  $('digestForm').reset()
  $('expected').value=current.checks[4].expected
@@ -869,24 +894,33 @@ async function derive(phrase,salt){
  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
 }
 function report(){
+ exportVersion++
  $('saveForm').reset()
  $('saveError').textContent=''
  $('protection').hidden=false
  $('save').showModal()
 }
+function clearPhrases(){
+ $('phrase').value=''
+ $('confirmPhrase').value=''
+}
 $('encrypt').onchange=()=>{
+ exportVersion++
+ clearPhrases()
  $('protection').hidden=!$('encrypt').checked
  $('saveError').textContent=$('encrypt').checked?'':'Anyone who has this file can read your notes.'
 }
 $('saveForm').onsubmit=async e=>{
  e.preventDefault()
- const c=current, button=e.submitter
+ const c=current, button=e.submitter, version=++exportVersion
  let payload=JSON.stringify({ticket:c.id,decision:c.decision,checks:c.checks,simulation:!c.date||!!c.sample,notes:c.notes,status:c.status})
  button.disabled=true
  try{
   if($('encrypt').checked){
    const pass=$('phrase').value
-   if(pass.trim().length<12||pass!==$('confirmPhrase').value){
+   const matches=pass.trim().length>=12&&pass===$('confirmPhrase').value
+   clearPhrases()
+   if(!matches){
     $('saveError').textContent='Enter two matching passphrases of at least 12 characters.'
     return
    }
@@ -895,35 +929,39 @@ $('saveForm').onsubmit=async e=>{
    const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,encoder.encode(payload))
    payload=JSON.stringify({format:'Sealpoint-A256GCM-v1',salt:pack(salt),iv:pack(iv),data:pack(data)})
   }
-  if(!$('save').open)return
+  if(version!==exportVersion||!$('save').open)return
   const a=document.createElement('a')
   a.download='Sealpoint-'+c.id+'.json'
   a.href=URL.createObjectURL(new Blob([payload],{type:'application/json'}))
   a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),1000)
   $('save').close()
- }catch{$('saveError').textContent='Export failed. Use a secure browser context with Web Crypto.'}
+ }catch{if(version===exportVersion)$('saveError').textContent='Export failed. Use a secure browser context with Web Crypto.'}
  finally{button.disabled=false}
 }
 let envelope
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close()
 for(const name of ['save','unlock','digest'])$(name).onclose=()=>{
+ if($(name).open)return
  $(name).querySelector('form').reset()
- if(name==='unlock')envelope=null
+ if(name==='unlock'){envelope=null;$('keyInput').value='';$('unlockError').textContent=''}
+ if(name==='digest')clearMatch()
+ if(name==='save'){exportVersion++;clearPhrases();$('saveError').textContent=''}
 }
 $('unlockForm').onsubmit=async e=>{
  e.preventDefault()
- const copy=envelope, button=e.submitter
+ const copy=envelope, button=e.submitter, phrase=$('keyInput').value
+ $('keyInput').value=''
  button.disabled=true
  try{
   const salt=unpack(copy.salt),iv=unpack(copy.iv)
   if(salt.length!==16||iv.length!==12)throw Error()
-  const key=await derive($('keyInput').value,salt)
+  const key=await derive(phrase,salt)
   const data=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,unpack(copy.data))
   if(copy!==envelope||!$('unlock').open)return
   importCase(JSON.parse(new TextDecoder().decode(data)))
   $('unlock').close()
- }catch{$('unlockError').textContent='Could not open this report. Check the passphrase, file integrity and browser support.'}
+ }catch{if(copy===envelope&&$('unlock').open)$('unlockError').textContent='Could not open this report. Check the passphrase, file integrity and browser support.'}
  finally{button.disabled=false}
 }
 $('file').addEventListener('change',e=>loadReport(e.target))
@@ -979,21 +1017,40 @@ $('control3').addEventListener('click',()=>simulate())
 $('control5').addEventListener('click',()=>$('policy').close())
 $('control6').addEventListener('click',()=>$('sim').close())
 openCase(0)
+window.addEventListener('pagehide',()=>{
+ importVersion++
+ exportVersion++
+ envelope=null
+ for(const d of document.querySelectorAll('dialog[open]'))d.close()
+ for(const id of ['saveForm','unlockForm','digestForm'])$(id).reset()
+ clearPhrases()
+ $('keyInput').value=''
+ $('file').value=''
+ $('notes').value=''
+ clearMatch()
+ cases.splice(0,cases.length-sampleCount)
+ for(const c of cases){c.notes='';c.status='Open'}
+ choose('All')
+})
 async function loadReport(input){
+ const version=++importVersion
  try{
   const file=input.files[0]
-  if(!file)return
+  if(!file||!roomForCase())return
   if(file.size>131072)throw Error()
-  const value=JSON.parse(await file.text())
+  const contents=await file.text()
+  if(version!==importVersion)return
+  const value=JSON.parse(contents)
   if(value.format==='Sealpoint-A256GCM-v1'){
    envelope=value
    $('unlockError').textContent=''
    $('unlock').showModal()
   }else importCase(value)
- }catch{$('invalid').showModal()}
+ }catch{if(version===importVersion)$('invalid').showModal()}
  finally{input.value=''}
 }
 function importCase(value){
+ if(!roomForCase())return
  const {ticket:id,checks,notes='',status='Open'}=value
  if(!Array.isArray(checks)||checks.length!==6||typeof notes!=='string'||notes.length>6000||
  !['Open','Investigating','Escalated','Reviewed'].includes(status))throw Error()
@@ -1030,6 +1087,14 @@ const rules = [
  ['SP204','Debug mode enabled',/\bDEBUG\s*[:=]\s*(?:true|1)\b/i,'Disable debug output in shipped configuration.'],
  ['SP107','Literal bearer credential',/\bBearer\s+[A-Za-z0-9._~+\/-]{16,}/i,rotate],
  ['SP108','Literal signed token',/\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}/,rotate],
+ ['SP109','Possible model-service token',/\b(?:hf_[A-Za-z0-9]{30,}|gsk_[A-Za-z0-9]{32,}|r8_[A-Za-z0-9]{32,})\b/,'Revoke exposed model-service tokens. Keep replacements on the server and review service usage and billing.'],
+ ['SP110','Possible payment service secret',/\b(?:rk_live_|rk_test_|sk_test_|whsec_)[A-Za-z0-9]{16,}\b/,'Rotate exposed payment or webhook secrets with the provider. Keep the replacement server-side and verify signed events.'],
+ ['SP111','Possible npm publishing token',/\bnpm_[A-Za-z0-9]{32,}\b/,'Revoke exposed registry tokens, review package releases and use trusted publishing or narrowly scoped credentials.'],
+ ['SP112','Possible GitLab access token',/\b(?:glpat-|gldt-|glrt-|glcbt-)[A-Za-z0-9_-]{16,}/,'Revoke exposed GitLab credentials, check recent activity and use short-lived credentials with limited permissions.'],
+ ['SP113','Possible private webhook URL',/\bhttps:\/\/(?:hooks\.slack\.com\/services\/T[A-Z0-9]{6,}\/B[A-Z0-9]{6,}\/[A-Za-z0-9_-]{16,}|(?:canary\.|ptb\.)?discord(?:app)?\.com\/api(?:\/v\d+)?\/webhooks\/\d{15,22}\/[A-Za-z0-9._-]{20,})/i,'Replace exposed incoming webhook URLs in the provider settings. Store new URLs privately and review recent messages.'],
+ ['SP114','Cloud connection secret in settings',/\b(?:AccountKey|SharedAccessKey)\s*=\s*["']?[A-Za-z0-9+/]{32,}={0,2}/i,'Rotate exposed storage or messaging keys and review access logs. Prefer a managed identity when available.'],
+ ['SP115','Basic credentials in a request header',/\b(?:Proxy-)?Authorization["']?\s*[:=]\s*["']?Basic\s+[A-Za-z0-9+/]{8,}={0,2}/i,'Remove the embedded header and rotate exposed credentials. Base64 is reversible. Build the header only on a trusted server.'],
+ ['SP116','Possible hardcoded signing key',/\b(?:(?:(?:jwt|session|cookie|webhook|app)[_-]?)?signing[_-]?key|hmac[_-]?key)["']?\s*[:=]\s*(?:["'\x60][^"'\x60$\s]{8,}["'\x60]|[A-Za-z0-9_+\/=-]{12,}(?=\s|[,;#]|$))/i,'Keep signing keys in a protected key store. Rotate exposed keys and reassess tokens or signatures issued under them.'],
  ['SP205','HTTP-only cookie protection disabled',/\bhttpOnly["']?\s*[:=]\s*false\b/i,'Keep authentication cookies inaccessible to browser scripts.'],
  ['SP206','Secure cookie transport disabled',/\b(?:cookie_secure|secure)["']?\s*[:=]\s*false\b/i,'Require HTTPS and Secure on authentication cookies.'],
  ['SP207','CSRF defense disabled',/\b(?:csrf_protect|csrfProtection|enable_csrf|WTF_CSRF_ENABLED)["']?\s*[:=]\s*false\b/i,'Enable CSRF protections for cookie-authenticated state changes.'],
@@ -1041,13 +1106,26 @@ const rules = [
  ['SP213','Unrestricted proxy trust',/\btrustProxy["']?\s*:\s*true\b/,'Restrict trusted proxies to the deployment network.'],
  ['SP214','Production source maps enabled',/\bproductionBrowserSourceMaps["']?\s*:\s*true\b/,'Send source maps directly to a private error tracker.']
 ]
-function inspect(text) {
+// Only retain offsets for overlap checks. Never return the captured text.
+// Fast rejection only. The union is case-insensitive, a superset of every individual rule.
+const possible=new RegExp(rules.map(row=>row[2].source).join('|'),'i')
+function inspect(text,from=0,to=Infinity) {
  const findings=[]
- const lines=text.split(/\r\n?|\n/)
- for(let i=0;i<lines.length;i++){
+ const lines=Array.isArray(text)?text:text.split(/\r\n?|\n/)
+ for(let i=from;i<lines.length&&i<to;i++){
+  if(!lines[i]||!possible.test(lines[i])) continue
+  const hits=[]
   for(const [id,title,re,fix] of rules){
    const match=re.exec(lines[i])
-   if(match) findings.push({id,title,line:i+1,column:match.index+1,fix})
+   if(match) hits.push({id,title,start:match.index,end:match.index+match[0].length,fix})
+  }
+  for(const {id,title,start,end,fix} of hits){
+   // A named credential inside an assignment or Bearer header needs just
+   // the specific warning. Keep separate findings for distinct locations.
+   if((id==='SP103'||id==='SP107')&&hits.some(h=>
+      (h.id==='SP101'||h.id==='SP108'||(h.id>='SP109'&&h.id<='SP116'))&&
+      h.start<end&&start<h.end))continue
+   findings.push({id,title,line:i+1,column:start+1,fix})
    if(findings.length>=100) return findings
   }
  }
@@ -1131,6 +1209,14 @@ window.headerPolicy=headerPolicy
     SP106:['A log may record private information','Ask the developer to remove secrets from activity logs and review who could read earlier entries.'],
     SP107:['A sign-in code may be visible','Someone with this code could use the account it belongs to.'],
     SP108:['A saved access token may be visible','An access token is a temporary pass to an account. End the affected session and check recent activity.'],
+    SP109:['Possible AI service token','A token can allow use of paid computing resources. Check service usage, billing and who has access.'],
+    SP110:['Possible payment or webhook secret','Protect payment credentials on your server. Ask your payment provider about replacing the key and validating payment notifications.'],
+    SP111:['Possible package publishing token','This code may let someone publish software in your name. Review recent releases and use short-lived publishing credentials.'],
+    SP112:['Possible GitLab access token','A token may grant access to code or builds. Check its permissions and recent activity.'],
+    SP113:['Possible private webhook address','This address may allow other people to post messages or trigger an integration. Replace it in the provider settings.'],
+    SP114:['Possible cloud storage key','Check who can read or change stored files and review the service access log. Prefer managed service identities.'],
+    SP115:['Possible credentials in a request header','A Basic authorization value can be decoded. Keep private credentials on the server.'],
+    SP116:['Possible signing secret','An exposed signing key can affect existing sessions. Ask your developer to review issued sessions and rotate the key safely.'],
     SP201:['A connection safety check is off','Ask your hosting provider to turn certificate checks back on and fix any certificate warnings.'],
     SP202:['Text may be treated as a command','Ask the developer to handle input as plain data and allow only the actions your site needs.'],
     SP203:['Any website may be allowed to read responses','If these responses are private, ask the developer to limit access to approved sites and require sign-in.'],
@@ -1147,7 +1233,7 @@ window.headerPolicy=headerPolicy
     SP214:['Private development details may be published','Ask the developer to keep source maps, which help trace errors, in a private error reporting service.']
   }
   const privateAdvice=' If this is a real secret, remove it from public files. If it was shared, disable it, replace it with your provider and check for unusual activity.'
-  const accepted=/\.(?:html?|xhtml|css|scss|sass|less|[cm]?js|jsx|[cm]?ts|tsx|jsonc?|vue|svelte|astro|py|rb|php|go|rs|java|kt|cs|sh|xml|ya?ml|toml|txt|md|ini|conf|config|properties|sql|tf|lock)$/i
+  const accepted=/\.(?:html?|xhtml|css|scss|sass|less|[cm]?js|jsx|[cm]?ts|tsx|jsonc?|vue|svelte|astro|py|rb|php|go|rs|java|kt|cs|sh|xml|ya?ml|toml|txt|md|ini|conf|config|properties|sql|tf|lock|pem|key|p8|env|mjs|cjs|log)$/i
   const config=/^(?:\.env(?:\.[a-z0-9_-]+)*|\.npmrc|\.htaccess|dockerfile|makefile)$/i
   const folder=$('Folder')
   let version=0,summary='',copy=''
@@ -1175,7 +1261,11 @@ window.headerPolicy=headerPolicy
   }
   function pathNote(row,path){
     const details=document.createElement('details')
-    details.append(make('summary','Show local path'),make('bdi',path))
+    details.append(make('summary','Show local path'))
+    details.ontoggle=()=>{
+      if(details.open&&!details.querySelector('bdi'))details.append(make('bdi',path))
+      if(!details.open)details.querySelector('bdi')?.remove()
+    }
     row.append(details)
   }
   function save(data,name){
@@ -1211,7 +1301,7 @@ window.headerPolicy=headerPolicy
     show('waiting','Checking locally…','Your files stay on your device.')
     const fail=s=>show('error',multi?'Folder not checked':'File not checked',s)
     if(!files.length||files.length>200)return fail('Choose 1–200 files. For larger projects, use the local editor extension.')
-    let bytes=0,checked=0,original=null
+    let bytes=0,checked=0,original=null,lastYield=performance.now()
     const issues=[],skipped=[]
     try{
       for(const [index,source] of files.entries()){
@@ -1231,12 +1321,17 @@ window.headerPolicy=headerPolicy
         const lines=text.split(/\r\n?|\n/)
         if(lines.length>50000||lines.some(s=>s.length>20000)){skip('Too many lines or a very long line. Use readable source files.');continue}
         if(!multi&&!demo&&/\.html?$/i.test(source.name))original=text
-        for(let off=0;off<lines.length;off+=300){
-          if(off)await new Promise(resolve=>setTimeout(resolve,0))
+        for(let off=0;off<lines.length;off+=256){
+          if(performance.now()-lastYield>=12){
+            next.textContent='Checking file '+(index+1)+' of '+files.length+' · '+Math.floor(100*off/lines.length)+'% of this file'
+            if(window.scheduler?.yield)await window.scheduler.yield()
+            else await new Promise(resolve=>setTimeout(resolve,0))
+            lastYield=performance.now()
+          }
           if(ticket!==version)return
-          const group=window.inspectCode(lines.slice(off,off+300).join('\n'))
+          const group=window.inspectCode(lines,off,off+256)
           for(const item of group){
-            issues.push({line:item.line+off,id:item.id,path,number:index+1})
+            issues.push({line:item.line,id:item.id,path,number:index+1})
             if(issues.length>=100)break
           }
           if(issues.length>=100)break
@@ -1252,9 +1347,15 @@ window.headerPolicy=headerPolicy
         (multi?checked+' of '+files.length+' files inspected. '+skipped.length+' skipped. ':'')+
         (cut?'Stopped at 100 warnings. More issues may exist. ':issues.length?issues.length+' warning'+(issues.length===1?'':'s')+'. Review each item before making a copy. ':'No match in the text checked. ')+
         (incomplete?'Review skipped content separately. ':'')+
-        (multi?'For a protected HTML copy, choose that page individually.':'The 22 checks cannot certify a site or rule out malware.')
+        (multi?'For a protected HTML copy, choose that page individually.':'The 30 checks cannot certify a site or rule out malware.')
       show(incomplete?'error':issues.length?'warn':'clear',title,message)
-      const lines=['Sealpoint local review',title,message,'Scope: 22 pattern checks only. No server, dependency advisory or account review.']
+      const lines=['Sealpoint local review',title,message,'Scope: 30 pattern checks only. No server, dependency advisory or account review.']
+      const credentials=issues.filter(x=>x.id.startsWith('SP1')).length
+      if(credentials){
+        const note=credentials+' possible credential '+(credentials===1?'warning':'warnings')+'. Values are hidden. Review these first.'
+        next.textContent=message+' '+note
+        lines.push(note)
+      }
       if(original&&!issues.length&&!incomplete)suggest(original,lines)
       for(const item of issues){
         const [name,advice]=actions[item.id]||['Review this line','Ask a developer to review it.']
