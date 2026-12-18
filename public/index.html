@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-X8czuWwDQ5SVAw/ykh/L+pztlRcfEZd81gjTF7iMy0k='; style-src 'sha256-pfRc9ofONLdd0+fUKWk65d09vbgSpaMRYHsSWRm76GM='; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-d+oc6KpbuHMV13Ayx7G2WKFVG0JERS7TOz3wJYE+gTA='; style-src 'sha256-iUe3/XolMoVuKnEHGCAXUPxjwhuoPswlbBrCK2OW7Oc='; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta name="description" content="Check existing website files locally, review browser protections and verify releases.">
 <title>Sealpoint — Website security</title>
+<link rel="canonical" href="https://sealpoint-flax.vercel.app/">
 <meta property="og:title" content="Sealpoint — Website security">
 <meta property="og:type" content="website">
 <meta property="og:description" content="Check website files privately in your browser. Review warnings, protect a copy and connect your editor.">
@@ -379,6 +380,9 @@ pre{white-space:pre-wrap;color:var(--ink)}
 #connect .reading h2:not(:first-child){margin-top:48px}
 @media(max-width:760px){#guide .reading{padding-top:0}.learn-head p{font-size:19px}}
 
+.skipMain{position:fixed;left:1rem;top:1rem;z-index:1000;transform:translateY(-200%);border-radius:2rem;padding:.7rem 1.3rem;background:#fff;color:#143d74}
+.skipMain:focus{transform:none;outline:3px solid currentColor}
+
 #quickscan .qs-actions,.qs-intro .qs-actions{display:flex;align-items:center;gap:16px 26px;flex-wrap:wrap;margin:24px 0 14px}
 #quickscan .qs-body{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(240px,1fr);gap:8%;align-items:start;padding:8px 0 42px}
 #quickscan h2{font-size:clamp(29px,3vw,41px);margin-bottom:14px}
@@ -421,6 +425,7 @@ pre{white-space:pre-wrap;color:var(--ink)}
 #connect .plugVerify p{font:15px/1.6 var(--sans);margin-bottom:10px}
 </style></head>
 <body spellcheck="false">
+<a class="skipMain" href="#main">Skip to content</a>
 <nav class="topnav shell" aria-label="Primary">
 <a class="wordmark" href="#quickscan">Sealpoint</a>
 <div class="navlinks">
@@ -432,7 +437,7 @@ pre{white-space:pre-wrap;color:var(--ink)}
 <span class="lab" id="lab">Local checks</span>
 </nav>
 <noscript><p class="shell nojs">Open this file in a current browser with JavaScript enabled to use Sealpoint. No file has been read.</p></noscript>
-<main>
+<main id="main" tabindex="-1">
 <div id="quickscan" hidden>
 <div class="intro">
 <canvas id="hills" width="2880" height="736" aria-hidden="true"></canvas>
@@ -510,8 +515,8 @@ pre{white-space:pre-wrap;color:var(--ink)}
 <div class="eyebrow">Editor connections</div>
 <h1>Check as you <em>code.</em></h1>
 <p>Use Sealpoint in the software you already have. The browser works on its own. To connect a coding agent, download the plugins and extract the ZIP outside your website folder.</p>
-<div class="plugDownload"><a class="primary" href="/Sealpoint-Plugins.zip" download>Download plugins</a><span>Version 0.5.0 · ZIP · 35 KB</span></div>
-<details class="plugVerify"><summary>What’s in the download?</summary><p>Local scanner, watch command, editor extension, coding assistant connections and setup instructions. Review the code before installing and use only with trusted projects. The extension is locally packaged. No release signing keys are included.</p><p>SHA-256 file fingerprint</p><code>85de3743362699fc311221efa4b44771f9b7e51177e1787d79c33a6fd6e44bfe</code></details>
+<div class="plugDownload"><a class="primary" href="/Sealpoint-Plugins.zip" download>Download plugins</a><span>Version 0.5.1 · ZIP · 36 KB</span></div>
+<details class="plugVerify"><summary>What’s in the download?</summary><p>Local scanner, watch command, editor extension, coding assistant connections and setup instructions. Review the code before installing and use only with trusted projects. The extension is locally packaged. No release signing keys are included.</p><p>SHA-256 file fingerprint</p><code>5e2a9a195304ff429714bcb7218f005f8d184884d5f0f4b37f0c2b1ea221fcc4</code></details>
 </div>
 <div class="reading">
 <h2>Pick your tool</h2>
@@ -534,7 +539,7 @@ claude --plugin-dir ./editor</pre>
 node integrate.mjs config "/path/to/site"</pre>
 </details>
 <details><summary>VS Code and compatible editors</summary>
-<p>Choose Extensions → Install from VSIX and select Sealpoint-Guard-0.5.0.vsix. Open a trusted project. Run <b>Sealpoint: Scan Saved Workspace</b> from the command palette. For an HTML page, use <b>Sealpoint: Prepare Protected HTML Copy</b> to inspect a new unsaved version.</p>
+<p>Choose Extensions → Install from VSIX and select Sealpoint-Guard-0.5.1.vsix. Open a trusted project. Run <b>Sealpoint: Scan Saved Workspace</b> from the command palette. For an HTML page, use <b>Sealpoint: Prepare Protected HTML Copy</b> to inspect a new unsaved version.</p>
 </details>
 <h2>Check saved changes automatically</h2>
 <p>Leave this command running in a separate terminal while you work. It checks the selected folder locally every five seconds after the previous check finishes. Only changed results appear. Press Ctrl+C to stop.</p>
@@ -1008,6 +1013,11 @@ progress()
 $('control0').onclick=()=>location.hash='workspace'
 $('riskLink').onclick=()=>location.hash='risk'
 $('print').onclick=()=>window.print()
+document.querySelector('.skipMain').onclick=event=>{
+ event.preventDefault()
+ $('main').focus()
+ $('main').scrollIntoView()
+}
 window.addEventListener('hashchange',route)
 route()
 $('control1').addEventListener('click',()=>$('policy').showModal())

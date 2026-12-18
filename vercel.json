@@ -8,7 +8,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'none'; script-src 'sha256-X8czuWwDQ5SVAw/ykh/L+pztlRcfEZd81gjTF7iMy0k='; style-src 'sha256-pfRc9ofONLdd0+fUKWk65d09vbgSpaMRYHsSWRm76GM='; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'"
+          "value": "default-src 'none'; script-src 'sha256-d+oc6KpbuHMV13Ayx7G2WKFVG0JERS7TOz3wJYE+gTA='; style-src 'sha256-iUe3/XolMoVuKnEHGCAXUPxjwhuoPswlbBrCK2OW7Oc='; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'"
         },
         {
           "key": "Referrer-Policy",
